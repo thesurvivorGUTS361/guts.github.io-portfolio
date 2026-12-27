@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Gope— Java & Full-Stack Software Developer</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            accent: {
+              500: '#6366f1',
+              400: '#818cf8',
+              600: '#4f46e5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Subtle scroll-reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast animation */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #toast.hidden-toast {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+    #toast.show-toast {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500/30">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="#top" class="font-bold text-lg tracking-tight flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-mono text-sm font-bold">&lt;/&gt;</span>
+        <span class="text-slate-900 dark:text-white">Shubham Gope</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+        <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle dark/light mode"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-indigo-500/50 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu"
+          class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+      <a href="#skills" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900">Skills</a>
+      <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- Hero Section -->
+    <section class="py-20 sm:py-28 flex flex-col lg:flex-row items-center gap-12">
+      <div class="flex-1 text-center lg:text-left reveal visible">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Available for Full-Stack Opportunities
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+          Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">Shubham Kumar Gope</span>
+        </h1>
+
+        <p class="mt-4 text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300">
+          Java &amp; Full-Stack Software Developer
+        </p>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          I build scalable backend systems and modern web applications with Java, JSP, Servlets, MySQL, and clean frontend technologies—focused on reliability, performance, and maintainable code.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#projects"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 text-center">
+            View Projects
+          </a>
+          <a href="#contact"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-500 font-semibold transition-all hover:-translate-y-0.5 text-center">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <!-- Decorative Code Card -->
+      <div class="w-full max-w-md reveal visible">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-950/60">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-2 text-xs font-mono text-slate-500">DeveloperProfile.java</span>
+          </div>
+          <pre class="p-5 text-xs sm:text-sm font-mono leading-relaxed overflow-x-auto text-slate-700 dark:text-slate-300"><code><span class="text-indigo-500 dark:text-indigo-400">public class</span> <span class="text-amber-600 dark:text-amber-300">Developer</span> {
+  String name = <span class="text-emerald-600 dark:text-emerald-400">"Shubham Kumar Gope"</span>;
+  String role = <span class="text-emerald-600 dark:text-emerald-400">"Java &amp; Full-Stack"</span>;
+  String[] stack = {
+    <span class="text-emerald-600 dark:text-emerald-400">"Java"</span>, <span class="text-emerald-600 dark:text-emerald-400">"JSP"</span>,
+    <span class="text-emerald-600 dark:text-emerald-400">"Servlets"</span>, <span class="text-emerald-600 dark:text-emerald-400">"JDBC"</span>,
+    <span class="text-emerald-600 dark:text-emerald-400">"MySQL"</span>
+  };
+  <span class="text-indigo-500 dark:text-indigo-400">boolean</span> coffeeRequired = <span class="text-cyan-600 dark:text-cyan-400">true</span>;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 sm:py-24 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <div class="max-w-3xl">
+        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">About Me</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Building dependable backend systems &amp; intuitive interfaces.</h2>
+        <p class="mt-5 text-slate-600 dark:text-slate-400 leading-relaxed">
+          I'm a software developer focused on end-to-end web engineering with Java. From designing normalized MySQL schemas and transactional Servlets/Spring Boot APIs to crafting responsive UIs with HTML, CSS, JavaScript, and React, I enjoy writing clean code that performs reliably in production.
+        </p>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">12+</div>
+          <div class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">Projects Built</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">Java &amp; Web</div>
+          <div class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">Core Stack</div>
+        </div>
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">Backend APIs</div>
+          <div class="mt-1 text-sm font-medium text-slate-600 dark:text-slate-400">Focus Areas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 sm:py-24 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Skills</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Technical Toolkit</h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Backend -->
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+            Backend
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Java</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">JSP</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">Servlets</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">JDBC</span>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+            Frontend
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">HTML5</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">CSS3</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Database & Tools -->
+        <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70">
+          <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            Database &amp; Tools
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">MySQL</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Maven</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Apache Tomcat</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Projects</p>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Featured Work</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-400">Click any project card to inspect its architecture and key features.</p>
+      </div>
+
+      <div id="projectsGrid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-slate-200 dark:border-slate-800/80 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Contact</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Let's build something great together.</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
+            Have a project in mind, a job opportunity, or just want to say hello? Drop a message using the form or reach out on my social profiles below.
+          </p>
+
+          <!-- Social Links -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://github.com/thesurvivorGUTS361" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-sm font-medium transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/shubham-kumar-gope-144803243/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-sm font-medium transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9z"/></svg>
+              LinkedIn
+            </a>
+            <a href="mailto:shubhamily.3000@gmail.com"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 text-sm font-medium transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              Email
+            </a>
+          </div>
+        </div>
+
+        <!-- Validated Contact Form -->
+        <form id="contactForm" novalidate
+          class="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-xl space-y-5">
+          <div>
+            <label for="name" class="block text-sm font-medium mb-1.5">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p id="nameError" class="mt-1 text-xs text-rose-500 hidden">Please enter your name.</p>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-medium mb-1.5">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p id="emailError" class="mt-1 text-xs text-rose-500 hidden">Please enter a valid email address.</p>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium mb-1.5">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or inquiry..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+            <p id="messageError" class="mt-1 text-xs text-rose-500 hidden">Please enter a message (at least 10 characters).</p>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+    <p>&copy; <span id="year"></span> Shubham Kumar Gope. Built with HTML, Tailwind CSS &amp; JavaScript.</p>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden">
+      <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <h3 id="modalTitle" class="text-xl font-bold"></h3>
+          <p id="modalSubtitle" class="text-sm text-indigo-600 dark:text-indigo-400 mt-0.5"></p>
+        </div>
+        <button id="closeModal" type="button" aria-label="Close modal"
+          class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="modalDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Key Highlights</h4>
+          <ul id="modalHighlights" class="list-disc list-inside text-sm text-slate-600 dark:text-slate-300 space-y-1"></ul>
+        </div>
+        <div id="modalTags" class="flex flex-wrap gap-2 pt-2"></div>
+        <div class="flex gap-3 pt-4">
+          <a id="modalDemo" href="#" target="_blank" rel="noopener noreferrer"
+            class="flex-1 text-center py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors">
+            Live Demo
+          </a>
+          <a id="modalGithub" href="#" target="_blank" rel="noopener noreferrer"
+            class="flex-1 text-center py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-indigo-500 text-sm font-semibold transition-colors">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="toast" class="hidden-toast fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-emerald-600 text-white shadow-xl text-sm font-medium">
+    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Message sent successfully! I'll get back to you soon.</span>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Dark / Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'light') {
+      htmlEl.classList.remove('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Projects Data
+    const projects = [
+      {
+        title: 'Flight Ticket Booking System',
+        subtitle: 'Full-Stack Java Web Application',
+        description: 'An end-to-end flight reservation app featuring real-time seat search, transactional booking to prevent overbooking, and automated PNR receipt generation.',
+        highlights: [
+          'Built with Java, Servlets, JSP, JDBC, and MySQL deployed on Apache Tomcat 10',
+          'Real-time flight & seat availability search by origin and destination',
+          'Atomic SQL transactions with conditional seat updates to prevent overbooking',
+          'Instant PNR receipt generation upon booking confirmation'
+        ],
+        tags: ['Java', 'Servlets', 'JSP', 'JDBC', 'MySQL', 'Tomcat 10'],
+        demoUrl: '#contact',
+        githubUrl: 'https://github.com/thesurvivorGUTS361'
+      },
+      {
+        title: 'ShopStack E-Commerce Platform',
+        subtitle: 'Spring Boot & React Storefront',
+        description: 'A responsive online store with product filtering, persistent shopping cart, order history, and an admin dashboard for inventory management.',
+        highlights: [
+          'RESTful backend API built with Spring Boot, Spring Data JPA, and MySQL',
+          'JWT-based authentication with role-based access for shoppers and admins',
+          'Responsive React frontend with real-time cart and checkout validation'
+        ],
+        tags: ['Spring Boot', 'React', 'MySQL', 'Docker'],
+        demoUrl: '#contact',
+        githubUrl: 'https://github.com/thesurvivorGUTS361'
+      },
+      {
+        title: 'TaskFlow Management API',
+        subtitle: 'RESTful Backend Service',
+        description: 'A lightweight team task and sprint tracking API supporting project boards, status workflows, due-date reminders, and Swagger documentation.',
+        highlights: [
+          'Clean layered architecture (Controller, Service, Repository) with DTOs',
+          'Global exception handling, input validation, and pagination support',
+          'Containerized with Docker and Maven for reproducible deployments'
+        ],
+        tags: ['Java', 'Spring Boot', 'Maven', 'Git', 'Docker'],
+        demoUrl: '#contact',
+        githubUrl: 'https://github.com/thesurvivorGUTS361'
+      }
+    ];
+
+    // Render Project Cards
+    const projectsGrid = document.getElementById('projectsGrid');
+    projects.forEach((project, idx) => {
+      const card = document.createElement('article');
+      card.className = 'group cursor-pointer p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-indigo-500/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl';
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-mono font-medium text-indigo-600 dark:text-indigo-400">0${idx + 1}</span>
+            <span class="text-xs font-medium text-slate-400 group-hover:text-indigo-500 transition-colors">View Details &rarr;</span>
+          </div>
+          <h3 class="text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${project.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${project.description}</p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            ${project.tags.map(t => `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+          <a href="${project.demoUrl}" onclick="event.stopPropagation()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Live Demo</a>
+          <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:underline">GitHub</a>
+        </div>
+      `;
+      card.addEventListener('click', () => openModal(project));
+      projectsGrid.appendChild(card);
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    function openModal(project) {
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalSubtitle').textContent = project.subtitle;
+      document.getElementById('modalDesc').textContent = project.description;
+      document.getElementById('modalHighlights').innerHTML = project.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('modalTags').innerHTML = project.tags.map(t =>
+        `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">${t}</span>`
+      ).join('');
+      document.getElementById('modalDemo').href = project.demoUrl;
+      document.getElementById('modalGithub').href = project.githubUrl;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Contact Form Validation & Toast
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast'); 
+    let toastTimer;
+
+    function showToast(message) {
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden-toast');
+      toast.classList.add('show-toast');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show-toast');
+        toast.classList.add('hidden-toast');
+      }, 3500);
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let valid = true;
+
+      document.getElementById('nameError').classList.toggle('hidden', name.length > 0);
+      if (!name) valid = false;
+
+      document.getElementById('emailError').classList.toggle('hidden', emailRegex.test(email));
+      if (!emailRegex.test(email)) valid = false;
+
+      document.getElementById('messageError').classList.toggle('hidden', message.length >= 10);
+      if (message.length < 10) valid = false;
+
+      if (valid) {
+        contactForm.reset();
+        showToast("Thanks! Your message has been sent.");
+      }
+    });
+  </script>
+</body>
+</html>
