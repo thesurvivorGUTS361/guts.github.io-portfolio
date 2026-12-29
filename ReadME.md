@@ -29,7 +29,7 @@ A full-stack Java web application for flight reservation, seat availability sear
 
 A responsive online store with product filtering, a persistent shopping cart, order history, checkout validation, and an admin dashboard for inventory management.
 
-**Stack:** Spring Boot, React, MySQL, Docker
+**Stack:** Spring Boot, React, MySQL, Docker,HTML,CSS
 
 ### TaskFlow Management API
 
@@ -99,3 +99,4 @@ This repository is suitable for GitHub Pages:
 - The contact form currently provides client-side validation and a success feedback toast. It does not send messages to a backend service.
 - The project cards link to the portfolio owner's GitHub profile because individual project repository URLs are not configured in the current site.
 - Tailwind CSS is loaded through its CDN, so an internet connection is required for the CDN stylesheet to load.
+- Also if you are reading this ,Thank You for Visiting my Github.I am eager learner with lots of curiosity.Once Again THANK YOU!!
