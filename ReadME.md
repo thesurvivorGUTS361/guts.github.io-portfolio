@@ -25,7 +25,7 @@ A full-stack Java web application for flight reservation, seat availability sear
 
 **Stack:** Java, Servlets, JSP, JDBC, MySQL, Apache Tomcat 10
 
-### ShopStack E-Commerce Platform
+### EasySearch(ESearch) E-Commerce Platform
 
 A responsive online store with product filtering, a persistent shopping cart, order history, checkout validation, and an admin dashboard for inventory management.
 
